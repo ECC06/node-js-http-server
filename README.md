@@ -7,7 +7,3 @@
 ## About page
 
 ![Screenshot of work](./screenshots/contact.png)
-
-## 404 page
-
-![Screenshot of work](./scr.eenshots/services.png)
