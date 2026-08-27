@@ -1,26 +1,44 @@
 const http = require("http");
+const fs = require("fs");
 
 const server = http.createServer((req, res) => {
+    console.log(req.url);
     switch (req.url) {
         case "/":
-            res.writeHead(200, { "Content-Type": "text/plain" });
-            res.end("Welcome to my Node.js Server");
+            fs.readFile("index.html", "utf8", (err, data) => {
+                if (err) {
+                    res.writeHead(500, { "Content-Type": "text/html" });
+                    res.end("<h1>500 Internal Server Error</h1>");
+                    return;
+                }
+                res.writeHead(200, { "Content-Type": "text/html" });
+                res.end(data);
+            });
             break;
         case "/about":
-            res.writeHead(200, { "Content-Type": "text/plain" });
-            res.end("This is the About Page");
+            res.writeHead(200, { "Content-Type": "text/html" });
+            res.end("<h1>This is the About Page</h1>");
             break;
         case "/contact":
-            res.writeHead(200, { "Content-Type": "text/plain" });
-            res.end("Contact us at: example@example.com");
+            res.writeHead(200, { "Content-Type": "text/html" });
+            res.end("<h1>Contact us at: example@example.com</h1>");
+            break;
+        case "/services":
+            res.writeHead(200, { "Content-Type": "text/html" });
+            res.end(
+                "<h1>We offer Web Development and Mobile App Development services</h1>",
+            );
+            break;
+        case "/time":
+            res.writeHead(200, { "Content-Type": "text/html" });
+            res.end(`<h1>${new Date().toString()}</h1>`);
             break;
         default:
-            res.writeHead(404, { "Content-Type": "text/plain" });
-            res.end("404 Page Not Found");
+            res.writeHead(404, { "Content-Type": "text/html" });
+            res.end("<h1>404 Page Not Found</h1>");
     }
 });
 
-//5000 didn't work
 server.listen(3000, () => {
     console.log("running on localhost 3000");
 });

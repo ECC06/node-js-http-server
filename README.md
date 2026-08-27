@@ -6,8 +6,8 @@
 
 ## About page
 
-![Screenshot of work](./screenshots/about-page.png)
+![Screenshot of work](./screenshots/contact.png)
 
 ## 404 page
 
-![Screenshot of work](./screenshots/404-page.png)
+![Screenshot of work](./scr.eenshots/services.png)
