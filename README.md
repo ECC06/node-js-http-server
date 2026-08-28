@@ -1,4 +1,4 @@
-# Screenshot of work (Express Week 1 Exercise)
+# Screenshot of work (Node & Express Week 1 Exercise)
 
 ## Homepage
 
