@@ -1,4 +1,4 @@
-# Screenshot of work (Express Week 1 Assignment)
+# Screenshot of work (Node & Express Week 1 Assignment)
 
 ## Homepage
 
